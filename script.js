@@ -2,7 +2,11 @@ const taskInput = document.getElementById('taskInput');
 const addTaskBtn = document.getElementById('addTaskBtn');
 const taskList = document.getElementById('taskList');
 
-let tasks = [];
+let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+
+function saveTasks() {
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+}
 
 function renderTasks() {
     taskList.innerHTML = '';
@@ -25,17 +29,20 @@ function addTask() {
     if (text) {
         tasks.push({ text, completed: false });
         taskInput.value = '';
+        saveTasks();
         renderTasks();
     }
 }
 
 function toggleTask(index) {
     tasks[index].completed = !tasks[index].completed;
+    saveTasks();
     renderTasks();
 }
 
 function deleteTask(index) {
     tasks.splice(index, 1);
+    saveTasks();
     renderTasks();
 }
 
@@ -43,3 +50,6 @@ addTaskBtn.addEventListener('click', addTask);
 taskInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') addTask();
 });
+
+renderTasks();
+
